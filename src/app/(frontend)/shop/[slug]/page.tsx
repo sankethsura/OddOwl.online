@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: Props) {
 
       <div className="px-4 pt-8 md:col-span-5 md:row-span-2 md:px-10 md:pt-28">
         <div className="md:sticky md:top-28">
-          <h1 className="t-wide text-[clamp(2.75rem,5.6vw,5.5rem)]">{product.name}</h1>
+          <h1 className="t-wide text-[2.75rem] md:text-[clamp(1.75rem,4vw,5rem)]">{product.name}</h1>
           <p className="t-prose mt-6 text-2xl leading-snug">{product.oneLiner}</p>
 
           <div className="mt-8 flex items-baseline gap-4">

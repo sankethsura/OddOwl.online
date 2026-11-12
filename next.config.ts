@@ -9,6 +9,8 @@ const dirname = path.dirname(__filename)
 const nextConfig: NextConfig = {
   agentRules: false,
   devIndicators: false,
+  // Inner Stair was renamed Mind Palace after the site went live.
+  redirects: async () => [{ source: '/shop/inner-stair', destination: '/shop/mind-palace', permanent: true }],
   images: {
     localPatterns: [
       {

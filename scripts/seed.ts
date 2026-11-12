@@ -41,9 +41,12 @@ const lampShelf = await upload('lamp-shelf', 'Drift Lamp glowing beside a televi
 const lampCutoutOn = await upload('lamp-cutout-on', 'Drift Lamp, lit: a twisted lattice shade on a white base')
 const lampCutoutOff = await upload('lamp-cutout-off', 'Drift Lamp, unlit: a twisted lattice shade on a white base')
 
-const bustStudio = await upload('bust-studio', 'Inner Stair bust under a shaft of light, staircases climbing through the open side of its head')
-const bustRoom = await upload('bust-room', 'Inner Stair on a sunlit sideboard beside a vase of bougainvillea')
-const bustCutout = await upload('bust-cutout', 'Inner Stair: a white bust of a sleeping face, its head opened to reveal arches and staircases')
+const bustStudio = await upload('bust-studio', 'Mind Palace bust under a shaft of light, staircases climbing through the open side of its head')
+const bustRoom = await upload('bust-room', 'Mind Palace on a sunlit sideboard beside a vase of bougainvillea')
+const bustCutout = await upload('bust-cutout', 'Mind Palace: a white bust of a sleeping face, its head opened to reveal arches and staircases')
+
+const elephantFront = await upload('elephant-front', 'Trunk Up facing forward on a marble sideboard, ears out wide, beside a trailing plant and a stack of books')
+const elephantTurned = await upload('elephant-turned', 'Trunk Up turned to one side with its trunk raised, in afternoon light')
 
 await payload.create({
   collection: 'products',
@@ -57,7 +60,7 @@ await payload.create({
     oneLiner: 'A lattice that goes quiet by day and comes alive after dark.',
     description:
       'Switched off, the Drift Lamp is a pale, twisted lattice that you could mistake for a piece of pottery. Switched on, the whole surface turns to light, and every printed line shows.\n\nThe shade is a single twist of fine diagonal mesh. It throws a soft glow rather than a beam, which makes it a good last light of the evening.',
-    price: 2499,
+    price: 3000,
     stock: 8,
     photoDay: lampOff,
     photoNight: lampBedside,
@@ -73,8 +76,8 @@ await payload.create({
 await payload.create({
   collection: 'products',
   data: {
-    name: 'Inner Stair',
-    slug: 'inner-stair',
+    name: 'Mind Palace',
+    slug: 'mind-palace',
     status: 'published',
     order: 20,
     sku: 'OO-BUST-01',
@@ -82,7 +85,7 @@ await payload.create({
     oneLiner: 'A sleeping face with a whole staircase inside it.',
     description:
       'From the front she is calm, eyes closed, hair falling across one cheek. Turn her a little and the side of her head is simply gone, and inside it arches and stairs climb over one another with no clear beginning or end.\n\nA desk piece for anyone who has ever got lost in their own head.',
-    price: 3999,
+    price: 1250,
     stock: 3,
     photoDay: bustRoom,
     photoNight: bustStudio,
@@ -94,6 +97,27 @@ await payload.create({
       { line: 'Come closer. Someone left the side of her head open.' },
       { line: 'Inside, the stairs keep going.' },
     ],
+  },
+})
+
+await payload.create({
+  collection: 'products',
+  data: {
+    name: 'Trunk Up',
+    slug: 'trunk-up',
+    status: 'published',
+    order: 30,
+    sku: 'OO-ELEPH-01',
+    category: sculpture.id,
+    oneLiner: 'A baby elephant made of flat planes, trunk up.',
+    description:
+      'Every surface on this elephant is flat, like a sheet of paper folded into an animal. Light picks out each fold differently through the day.\n\nAt 8 cm tall, it fits on a desk, a shelf or a windowsill.',
+    price: 500,
+    specs: [{ label: 'Height', value: '8 cm' }],
+    stock: 5,
+    photoDay: elephantFront,
+    photoNight: elephantTurned,
+    homeTreatment: 'none',
   },
 })
 
