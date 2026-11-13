@@ -28,7 +28,7 @@ export const Footer = ({ settings, policies }: { settings: StoreSetting; policie
         )}
         {(settings.contactEmail || settings.whatsapp || settings.instagram) && (
           <div>
-            {settings.contactEmail && <a href={`mailto:${settings.contactEmail}`} className={link}>Email</a>}
+            {settings.contactEmail && <a href={`mailto:${settings.contactEmail}`} className={`${link} [overflow-wrap:anywhere]`}>{settings.contactEmail}</a>}
             {settings.whatsapp && <a href={`https://wa.me/${settings.whatsapp}`} className={link}>WhatsApp</a>}
             {settings.instagram && <a href={`https://instagram.com/${settings.instagram}`} className={link}>Instagram</a>}
           </div>

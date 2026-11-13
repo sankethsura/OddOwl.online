@@ -48,6 +48,9 @@ const bustCutout = await upload('bust-cutout', 'Mind Palace: a white bust of a s
 const elephantFront = await upload('elephant-front', 'Trunk Up facing forward on a marble sideboard, ears out wide, beside a trailing plant and a stack of books')
 const elephantTurned = await upload('elephant-turned', 'Trunk Up turned to one side with its trunk raised, in afternoon light')
 
+const lionFront = await upload('lion-front', 'Pride sitting upright on its square base, facing forward, beside a potted plant and a stack of books')
+const lionTurned = await upload('lion-turned', 'Pride seen from the side, its folded mane catching the afternoon light')
+
 await payload.create({
   collection: 'products',
   data: {
@@ -121,9 +124,31 @@ await payload.create({
   },
 })
 
+await payload.create({
+  collection: 'products',
+  data: {
+    name: 'Pride',
+    slug: 'pride',
+    status: 'published',
+    order: 40,
+    sku: 'OO-LION-01',
+    category: sculpture.id,
+    oneLiner: 'A seated lion with a mane of sharp folds.',
+    description:
+      'This lion is built from flat, sharp planes, most of them in the mane. As the light moves across a room, each one catches it differently.\n\nIt sits upright on its own square base, 12 cm tall, made for a desk or a bookshelf.',
+    price: 1250,
+    specs: [{ label: 'Height', value: '12 cm' }],
+    stock: 5,
+    photoDay: lionFront,
+    photoNight: lionTurned,
+    homeTreatment: 'none',
+  },
+})
+
 await payload.updateGlobal({
   slug: 'store-settings',
   data: {
+    contactEmail: 'sanketh.sura.1@gmail.com',
     shippingFlat: 99,
     freeShippingOver: 2999,
     lowStockAt: 3,

@@ -29,6 +29,8 @@ const bustRoom = photo('bust-room', 1199, 1312, 'Mind Palace on a sunlit sideboa
 const bustCutout = photo('bust-cutout', 643, 1131, 'Mind Palace: a white bust of a sleeping face, its head opened to reveal arches and staircases')
 const elephantFront = photo('elephant-front', 1536, 1024, 'Trunk Up facing forward on a marble sideboard, ears out wide, beside a trailing plant and a stack of books')
 const elephantTurned = photo('elephant-turned', 1536, 1024, 'Trunk Up turned to one side with its trunk raised, in afternoon light')
+const lionFront = photo('lion-front', 1536, 1024, 'Pride sitting upright on its square base, facing forward, beside a potted plant and a stack of books')
+const lionTurned = photo('lion-turned', 1536, 1024, 'Pride seen from the side, its folded mane catching the afternoon light')
 
 export const catalogProducts: Product[] = [
   {
@@ -101,10 +103,31 @@ export const catalogProducts: Product[] = [
     createdAt: stamp,
     updatedAt: stamp,
   },
+  {
+    id: 'pride',
+    name: 'Pride',
+    slug: 'pride',
+    status: 'published',
+    order: 40,
+    sku: 'OO-LION-01',
+    category: category('Sculpture'),
+    oneLiner: 'A seated lion with a mane of sharp folds.',
+    description:
+      'This lion is built from flat, sharp planes, most of them in the mane. As the light moves across a room, each one catches it differently.\n\nIt sits upright on its own square base, 12 cm tall, made for a desk or a bookshelf.',
+    price: 1250,
+    specs: [{ label: 'Height', value: '12 cm' }],
+    stock: 0,
+    photoDay: lionFront,
+    photoNight: lionTurned,
+    homeTreatment: 'none',
+    createdAt: stamp,
+    updatedAt: stamp,
+  },
 ]
 
 export const catalogSettings: StoreSetting = {
   id: 'catalog',
+  contactEmail: 'sanketh.sura.1@gmail.com',
   shippingFlat: 99,
   freeShippingOver: 2999,
   lowStockAt: 3,
